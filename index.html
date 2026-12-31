@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo web Madeortega</title>
+<meta name="description" content="Demostración de diseño web. No es el sitio oficial de Madeortega.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--cafe:#2A0806;--nar:#D4330A;--nar2:#FF7340;--ni:#EDF0F6;--tx:#2A1512;--su:#65524E;--bo:#D5D8E1;--ca:#7D706E;--wa:#0F7A43;--pad:clamp(24px,6.6vw,96px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--tx);font:16px/1.55 "Work Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2{font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,54px)}h2{font-size:clamp(27px,2.9vw,35px)}h3{font-size:20px;line-height:1.25;font-weight:700}
+a{color:inherit}img{display:block;width:100%;object-fit:cover}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--nar2);outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:4px;border:2px solid transparent;background:var(--nar);color:#fff;font-weight:600;text-decoration:none;text-align:center;cursor:pointer}
+.b:hover{filter:brightness(.92)}.b.o{background:none;border-color:currentColor;color:inherit}.b.o:hover{background:#0000000f}.b.w{background:var(--wa)}
+.s{padding:clamp(52px,7vw,96px) var(--pad)}.s>*{max-width:1248px;margin-inline:auto}.ni{background:var(--ni)}.ca{background:var(--cafe);color:#fff}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--su)}.ca .lead,.hero .lead{color:#e9dedc}.mu{color:var(--su)}
+.g{display:grid;gap:32px}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:699px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.demo{background:#FFE3D8;color:var(--tx);padding:9px var(--pad);font-size:14px;line-height:1.4;text-align:center}
+header{position:sticky;top:0;z-index:9;background:var(--cafe);color:#fff}
+.top{display:flex;align-items:center;gap:20px;padding:14px var(--pad);max-width:1440px;margin:auto}
+.logo{flex:none}.logo img{width:196px;height:auto}
+.top form{flex:1;max-width:460px;margin-inline:auto;display:flex;background:#fff;border-radius:4px;color:var(--tx)}
+.top input{flex:1;border:0;background:none;padding:11px 0 11px 16px;height:46px}.top input::placeholder{color:var(--su)}
+.ic{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:46px;border:0;background:none;color:inherit;cursor:pointer;text-decoration:none;font-weight:600}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.n{background:var(--nar);color:#fff;border-radius:99px;min-width:24px;padding:0 7px;font-size:14px;line-height:23px;text-align:center}
+nav{display:flex;justify-content:center;gap:36px;border-top:1px solid #ffffff1f;font-size:15px;font-weight:600}
+nav a,nav button{display:block;padding:14px 4px 11px;border:0;border-bottom:3px solid transparent;background:none;color:#fff;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+nav a:hover,nav button:hover{color:var(--nar2)}nav [aria-current]{color:var(--nar2);border-color:var(--nar2)}
+.dd{position:relative}.dd ul{position:absolute;left:-16px;top:100%;background:var(--cafe);list-style:none;padding:8px 0;min-width:290px;visibility:hidden}
+.dd:hover ul,.dd.on ul{visibility:visible}.dd li a{padding:11px 20px;border:0;font-weight:400}
+.bur{display:none}
+@media(max-width:1023px){.bur{display:inline-flex}nav{display:none;flex-direction:column;gap:0;padding:8px var(--pad) 28px;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto}header.on nav{display:flex}nav>*{border-bottom:1px solid #ffffff1f}nav>a,nav button{padding:15px 0;width:100%;text-align:left}.dd ul{position:static;visibility:visible;padding:0 0 10px}.dd li a{padding:10px 18px}}
+@media(max-width:699px){.top{flex-wrap:wrap;gap:12px 4px}.logo{margin-right:auto}.logo img{width:172px}.top form{order:9;flex:0 0 100%;max-width:none}.lb{display:none}.demo{font-size:13px}}
+</style>
+<style>
+:root{--e:cubic-bezier(.2,.8,.2,1)}
+#pg{position:absolute;left:0;bottom:-3px;height:3px;width:100%;background:var(--nar2);transform:scaleX(0);transform-origin:0 0}
+#wp{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none;visibility:hidden}#wp i{position:absolute;top:0;left:0;height:100%;display:flex;transform:translateX(-400vmax)}#wp u{display:block;width:12vmax;background:var(--nar)}#wp u:nth-child(even){width:5vmax;background:#fff}#wp u:nth-child(3){width:calc(100vw + 110vh);background:var(--cafe)}
+.b{position:relative;overflow:hidden;isolation:isolate}.b::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-20%;width:140%;background:#ffffff2e;transform:translateX(-115%) skewX(-45deg)}.b.o::before{background:#00000014}.ca .b.o::before,.hero .b.o::before,.cta .b.o::before{background:#ffffff2e}
+.z{display:block;overflow:hidden}
+.mt{border:0;background:none;padding:4px 6px;margin-left:8px;font-weight:600;text-decoration:underline;cursor:pointer}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.nums b{display:block;font-size:clamp(44px,7.4vw,104px);line-height:1;font-weight:800;color:var(--nar);letter-spacing:-.04em;font-variant-numeric:tabular-nums}.nums span{font-weight:600}
+.cin{overflow:hidden;background:var(--nar);color:#fff;padding:18px 0}.cin p{display:flex;gap:44px;width:max-content;font-size:clamp(24px,3.4vw,44px);font-weight:800;line-height:1.2;white-space:nowrap;will-change:transform}.cin i{width:.95em;height:.24em;background:#fff;transform:rotate(-45deg);align-self:center}
+.br{display:grid;grid-template-columns:4fr 7fr;gap:clamp(24px,5vw,72px);align-items:center}.br svg{width:100%;height:auto;overflow:visible}.br div{display:grid;gap:18px;justify-items:start}
+@media(max-width:899px){.br{grid-template-columns:minmax(0,1fr)}}
+.st{border:0;position:relative}.st::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--nar);transform-origin:0 0}
+.du{position:absolute!important;inset:0;padding:0!important;max-width:none!important;display:block!important;z-index:1;pointer-events:none}.hero .du+div{z-index:2}.du i{position:absolute;width:9px;height:3px;background:#f2c999;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.an .b::before{transition:transform .55s var(--e)}.an .b:hover::before{transform:translateX(0) skewX(-45deg)}.an .b:active{transform:scale(.97)}.an .b{transition:transform .15s}
+.an .z img{transition:transform .8s var(--e)}.an .p:hover .z img,.an .card:hover .z img{transform:scale(1.08)}
+.an .p{transition:transform .35s var(--e)}.an .p:hover{transform:translateY(-6px)}
+.an .ch{transition:background .25s,color .25s,transform .2s var(--e)}.an .ch:hover{transform:translateY(-2px)}.an .ch[aria-pressed=true]{animation:pop .3s var(--e)}
+.an .rv{opacity:0}.an .rv.vi{animation:up .75s var(--e) var(--d,0s) both}.an .rv.lf.vi{animation-name:lf}.an .rv.cl.vi{animation-name:cl;animation-duration:1s}
+.an .st.rv::before{transform:scaleX(0)}.an .st.rv.vi::before{animation:ln .9s var(--e) calc(var(--d,0s) + .2s) both}
+.an .hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}.an .hero h1 .w>span{display:inline-block;animation:wd .8s var(--e) var(--d) both}
+.an .hero .lead,.an .hero .act{animation:up .8s var(--e) .55s both}.an .hero .act{animation-delay:.72s}.an .hero>img{animation:kb 16s ease-in-out infinite alternate}
+.an .du i{animation:du var(--t) linear var(--d) infinite}
+.an .br g[data-f]{transform:translateX(760px) rotate(40deg);transform-box:fill-box;transform-origin:center}.an .br.go g[data-f]{animation:sk .8s cubic-bezier(.3,1.25,.5,1) var(--d) both}.an .br .pal{transform:translateX(-720px)}.an .br.go .pal{animation:pl .7s var(--e) both}
+.an #cn.pop{animation:pp .5s var(--e)}
+.an .dd li{transition:opacity .3s,transform .35s var(--e);transition-delay:calc(var(--i)*35ms)}
+.an .ok:not(:empty),.an .msg.up{animation:up .4s var(--e)}
+.an .it{animation:lf .5s var(--e) both}
+.an #ck circle{animation:pp .6s var(--e) both;transform-origin:center}.an #ck path{stroke-dasharray:44;animation:dr .5s ease-out .45s both}
+.an summary{transition:color .2s}.an summary:hover{color:var(--nar)}.an details[open] p{animation:up .4s var(--e)}
+.an .ic svg{transition:transform .3s var(--e)}.an .ic:hover svg{transform:rotate(-8deg) scale(1.14)}
+.an footer a{transition:color .2s,transform .25s var(--e)}.an footer a:not(.fl):hover{transform:translateX(5px)}
+}
+@media(min-width:1024px){.an .dd:not(.on):not(:hover) li{opacity:0;transform:translateY(-10px)}nav>a,nav button{position:relative}}
+@media(max-width:1023px){.an header.on nav>*{animation:lf .45s var(--e) calc(var(--i)*50ms) both}}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes lf{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+@keyframes cl{from{opacity:1;clip-path:polygon(0 0,0 0,-60% 100%,-60% 100%)}to{opacity:1;clip-path:polygon(0 0,170% 0,110% 100%,-60% 100%)}}
+@keyframes ln{from{transform:scaleX(0)}to{transform:none}}
+@keyframes wd{from{transform:translateY(110%) rotate(5deg)}to{transform:none}}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.4%,1%)}}
+@keyframes du{0%{opacity:0;transform:translate(0,0) rotate(0)}15%{opacity:.75}80%{opacity:.5}100%{opacity:0;transform:translate(-22vw,-34vh) rotate(420deg)}}
+@keyframes sk{to{transform:none}}@keyframes pl{to{transform:none}}
+@keyframes pop{40%{transform:scale(1.08)}}@keyframes pp{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:none}}
+@keyframes dr{from{stroke-dashoffset:44}to{stroke-dashoffset:0}}
+@supports selector(::details-content){@media(prefers-reduced-motion:no-preference){.an{interpolate-size:allow-keywords}.an details::details-content{height:0;overflow:clip;transition:height .4s var(--e),content-visibility .4s allow-discrete}.an details[open]::details-content{height:auto}}}
+</style>
+<div class="demo">Demostración de diseño. No es el sitio oficial de Madeortega y no envía pedidos ni mensajes.<button class="mt" id="mt" type="button">Pausar animaciones</button></div>
+<header id="hd">
+<div class="top">
+<a class="logo" href="#inicio" aria-label="Ir al inicio"><img src="img/logo.svg" alt="Madeortega" width="196" height="48"></a>
+<form id="sf" role="search"><input id="q" type="search" placeholder="Busca un producto o medida" aria-label="Buscar producto"><button class="ic" aria-label="Buscar"><svg viewBox="0 0 24 24" style="color:var(--nar)"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button></form>
+<a class="ic" href="#cotizacion" aria-label="Ver mi cotización"><svg viewBox="0 0 24 24"><path d="M9 4H6v17h12V4h-3M9 2.8h6v3H9zM9 11h6M9 15h4"/></svg><span class="lb">Cotización</span><span class="n" id="cn">0</span></a>
+<button class="ic bur" id="bur" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div>
+<nav id="nav" aria-label="Principal"></nav><div id="pg" aria-hidden="true"></div>
+</header>
+<style>
+.hero{position:relative;background:var(--cafe);color:#fff;overflow:hidden}
+.hero img{position:absolute;right:0;top:0;width:64%;height:100%;object-position:50% 12%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2A0806 36%,#2A0806d9 48%,#2A08066b 62%,#2A08061f 80%,#2A08060d)}
+.hero>div{position:relative;z-index:2;max-width:1440px;margin:auto;padding:clamp(80px,11vw,160px) var(--pad);display:grid;gap:26px;justify-items:start}
+.hero h1,.hero p{max-width:min(592px,50vw)}.act{display:flex;flex-wrap:wrap;gap:14px}
+.card{display:grid;gap:12px;align-content:start}.card img{aspect-ratio:4/3}.card a:not(.b){color:var(--nar);font-weight:600}
+.pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 28px}
+.p{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--su);line-height:1.45}.p img{aspect-ratio:.94}.p .z{margin-bottom:10px}.p h3{font-size:18px;color:var(--tx)}.p h3 a{text-decoration:none}.p h3 a:hover{color:var(--nar)}
+.p .b{margin-top:auto;color:var(--tx)}.p .sp{height:12px}
+.hd{display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,44px)}
+.fab{display:grid;grid-template-columns:330fr 250fr 648fr;gap:20px;align-items:center}.fab img{height:clamp(300px,33vw,460px)}.fab div{display:grid;gap:22px;padding-left:clamp(12px,4vw,52px)}
+.st{padding-top:25px;display:grid;gap:8px;align-content:start}
+.cta{background:var(--nar);color:#fff}.cta>div{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}.cta h2{max-width:760px}.cta.s{padding-block:clamp(44px,5vw,72px)}
+@media(max-width:1023px){.pr{grid-template-columns:repeat(3,minmax(0,1fr))}.pr.f{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.pr.f .p{font-size:14px}.pr.f h3{font-size:16px}.pr.f .b{padding-inline:8px}}
+@media(max-width:699px){.hero img{width:100%;height:420px;object-position:40% 10%}.hero::after{background:linear-gradient(180deg,#2A080614,#2A080626 150px,#2A0806b8 290px,#2A0806 410px)}.hero>div{padding:290px 24px 44px;gap:20px}.hero h1,.hero p{max-width:none}.act,.act .b{width:100%}
+.pr,.pr.f{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}.p{font-size:14px}.p h3{font-size:16px}.p .b{padding-inline:8px}.fab{grid-template-columns:1fr 1fr;gap:16px}.fab img{height:200px}.fab div{grid-column:1/-1;padding:14px 0 0}.cta .b{width:100%}}
+</style>
+<main id="m" tabindex="-1" style="outline:0">
+<section class="hero"><img src="img/planta2.webp" alt=""><div><h1>Pinchos, paletas y palillos, directo de fábrica</h1><p class="lead">Producimos en Sangolquí para distribuidores, heladerías, restaurantes y centros de salud de todo el Ecuador.</p></div></section>
+</main>
+<style>
+.cab{background:var(--ni)}.cab.s{padding-block:clamp(36px,4.4vw,64px)}.cab .lead{margin-top:14px;max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.ch{min-height:44px;padding:9px 18px;border:1px solid var(--ca);border-radius:4px;background:#fff;font-weight:500;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}.ch:hover{border-color:var(--cafe);background:var(--ni)}.ch[aria-pressed=true],.ch[aria-current]{background:var(--cafe);border-color:var(--cafe);color:#fff}
+.fic{display:grid;grid-template-columns:560fr 616fr;gap:clamp(32px,5vw,72px);align-items:start}.fic>img{aspect-ratio:.94}.fic>div{display:grid;gap:24px;justify-items:start}.fic b{display:block;margin-bottom:10px;font-weight:600}
+.qty{display:inline-flex;border:1px solid var(--ca);border-radius:4px;align-items:center}.qty button{width:46px;height:46px;border:0;background:none;font-size:20px;cursor:pointer}.qty input{width:76px;height:46px;border:0;text-align:center;font-weight:600;-moz-appearance:textfield}.qty input::-webkit-inner-spin-button{display:none}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:6px}th,td{text-align:left;padding:17px 24px;border-bottom:1px solid var(--bo);color:var(--su)}th{font-weight:600}td:first-child{color:var(--tx);font-weight:600}tr:last-child td{border:0}
+details{border-bottom:1px solid var(--bo)}summary{padding:18px 0;font-weight:700;font-size:18px;cursor:pointer}details p{padding:0 0 20px;color:var(--su)}
+.fm{background:var(--ni);border-radius:6px;padding:clamp(20px,3vw,40px);display:grid;gap:20px;align-content:start}.fm label,.li label{display:grid;gap:8px;font-weight:600}.in{width:100%;min-height:50px;padding:12px 16px;border:1px solid var(--ca);border-radius:4px;background:#fff;font-weight:400}textarea.in{min-height:130px;resize:vertical}
+.ok{padding:14px 16px;background:#fff;border-left:0;border-radius:4px;font-weight:600;color:var(--wa)}.ok:empty{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(36px,6vw,80px);align-items:start}
+.li{display:grid;gap:22px}.it{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;padding-bottom:22px;border-bottom:1px solid var(--bo)}.it img{aspect-ratio:.9}.it>div{display:grid;gap:6px;justify-items:start;align-content:start}.lk{border:0;background:none;padding:8px 0;color:var(--nar);font-weight:600;text-decoration:underline;cursor:pointer}
+.msg{background:#fff;border-radius:6px;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hist{display:grid;grid-template-columns:480fr 672fr;gap:clamp(32px,6vw,96px)}.hist dl{margin:0;display:grid;grid-template-columns:130px minmax(0,1fr);gap:28px 24px}.hist dt{color:var(--nar);font-weight:700;font-size:20px}.hist dd{margin:0;color:var(--su)}
+.big{font-size:clamp(34px,4vw,48px);font-weight:800;line-height:1.1}.dato{display:grid;gap:2px}.dato span{color:var(--su);overflow-wrap:anywhere}
+@media(max-width:1023px){.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}}@media(max-width:699px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:699px){.fic,.hist{grid-template-columns:minmax(0,1fr)}.hist dl{grid-template-columns:minmax(0,1fr);gap:4px}.hist dd{margin-bottom:20px}.fic .act{display:grid}table,tbody,tr,td{display:block}thead{display:none}tr{padding:18px 20px;border-bottom:1px solid var(--bo)}td{padding:2px 0;border:0}td[data-l]::before{content:attr(data-l)": "}}
+footer{background:var(--cafe);color:#e9dedc;padding:clamp(44px,5vw,64px) var(--pad)}footer>div{max-width:1248px;margin:auto;display:grid;grid-template-columns:200px repeat(4,auto);justify-content:space-between;gap:36px 28px}footer img{width:190px}footer b{display:block;color:#fff;margin-bottom:8px}footer a,footer span{display:block;padding:5px 0;text-decoration:none}footer a:hover{color:var(--nar2)}footer p{max-width:1248px;margin:36px auto 0;font-size:14px}
+@media(max-width:1023px){footer>div{grid-template-columns:repeat(2,minmax(0,1fr))}footer .fl{grid-column:1/-1}}
+@media(max-width:419px){footer .w{grid-column:1/-1}}
+</style>
+<footer id="ft"></footer>
+<div id="wp" aria-hidden="true"><i><u></u><u></u><u></u><u></u><u></u></i></div>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LI={parrillera:['Línea Parrillera','Parrillera','Pinchos para asar, servir y vender en porciones.'],coctel:['Línea Coctel','Coctel','Brochetas y palillos para picadas, catering y mesa.'],heladeria:['Línea Heladería y Manualidades','Heladería y manualidades','Paletas, cucharas y palos para helados, dulces y trabajos creativos.'],ecologica:['Línea Ecológica','Ecológica','Utensilios de madera y bambú para bebidas, comida y hogar.'],hisopos:['Línea Hisopos','Hisopos','Hisopos y aplicadores para uso cosmético, médico y de laboratorio.'],otros:['Otros','Otros','Fundas de basura para hogar, comercio e industria.']};
+// id de foto, línea, nombre, material y medida, presentación, opciones de presentación
+const PR=[
+['choclito','parrillera','Choclito','Eucalipto, 17 cm x 5 mm','Funda de 100',['Funda de 100']],
+['pincho','parrillera','Pincho redondo de madera','Eucalipto, de 17 a 44 cm','Fundas de 25, 50 y 100',['Funda de 25','Funda de 50','Funda de 100'],['17 cm','20 cm','22 cm','25 cm','28 cm','30 cm','34 cm','40 cm','44 cm']],
+['bambu','parrillera','Pincho de bambú','Bambú, 25, 30 y 34 cm','Fundas de 50 y 100',['Funda de 50','Funda de 100'],['25 cm','30 cm','34 cm']],
+['coctel','coctel','Palo de coctel brocheta','Bambú, de 7 a 34 cm','Funda de 100',['Funda de 100']],
+['palillos_bambu','coctel','Palillos de bambú','Bambú, 65 mm','Fundas de 30 y 58 g, caja de 30 g',['Funda de 30 g','Funda de 58 g','Caja de 30 g']],
+['palillos_madera','coctel','Palillos doble punta','Madera, 65 mm','Fundas de 30 y 54 g, caja de 25 g',['Funda de 30 g','Funda de 54 g','Caja de 25 g']],
+['dispensador','coctel','Palillos en dispensador','Bambú, 65 mm','Dispensador de 200 y 400 aprox.',['Dispensador de 200','Dispensador de 400']],
+['paleta','heladeria','Paletas para helados','Pino, 115 mm, tres anchos','Fundas de 60, 80, 100 y 500',['Funda de 60','Funda de 80','Funda de 100','Funda de 500']],
+['colores','heladeria','Paletas de colores','Pino, 115 x 13 mm','Fundas de 60, 80 y 100',['Funda de 60','Funda de 80','Funda de 100']],
+['cucharas','heladeria','Fundas de cucharas','Pino, 72 x 16 mm','Funda de 100 y granel',['Funda de 100','Granel']],
+['bajalengua','heladeria','Bajalengua','Pino, 136 y 150 mm','Fundas de 50, 100 y 500',['Funda de 50','Funda de 100','Funda de 500'],['136 mm','150 mm']],
+['baja_colores','heladeria','Bajalengua de colores','Madera de pino','Consulta presentaciones',[]],
+['palo_cuadrado','heladeria','Palo cuadrado','Eucalipto, 12 cm x 5 mm','Funda de 150 aprox.',['Funda de 150']],
+['palo_redondo','heladeria','Palo redondo','Eucalipto, 12 cm x 5 mm','Funda de 150 aprox.',['Funda de 150']],
+['rem_bambu','ecologica','Removedor redondo de bambú','Bambú','Para bebidas frías y calientes',[]],
+['rem_eucalipto','ecologica','Removedor de eucalipto','Eucalipto, 12 y 15 cm','Para bebidas frías y calientes',[],['12 cm','15 cm']],
+['removedor','ecologica','Removedor plano de pino','Pino, 12 y 15 cm','Para bebidas frías y calientes',[],['12 cm','15 cm']],
+['picapapa','ecologica','Picapapa','Pino, 85 x 10 mm','Funda de 100',['Funda de 100']],
+['china','ecologica','Palillos comida china','Bambú, 210 mm','Par en papel individual',[]],
+['pinzas','ecologica','Pinzas de madera','Pino, 70 mm','Fundas de 24 y 36',['Funda de 24','Funda de 36']],
+['hisopos6','hisopos','Aplicador de madera de 6”','Madera y algodón, 15,24 cm','Funda de 100',['Funda de 100']],
+['aplicador3','hisopos','Aplicador de madera de 3”','Madera y algodón, 7,62 cm','Fundas de 25, 50 y 100',['Funda de 25','Funda de 50','Funda de 100']],
+['hisopos','hisopos','Hisopos de madera en caja','Madera y algodón, 7,62 cm','Consulta presentaciones',[]],
+['pomos','hisopos','Hisopos de madera en pomos','Madera y algodón, 7,62 cm','Pomos de 60, 100, 150 y 200',['Pomo de 60','Pomo de 100','Pomo de 150','Pomo de 200']],
+['hisopos_papel','hisopos','Hisopos de papel de 3”','Papel y algodón, 7 cm','Cajas de 50, 100 y 200',['Caja de 50','Caja de 100','Caja de 200']],
+['basura','otros','Fundas de basura','Doméstica, industrial y baño','Negro, azul y verde',[]]
+].map(([id,l,n,d,p,o,t])=>({id,l,n,d,p,o,t:t||[],h:'producto-'+id.replace(/_/g,'-')}));
+const by=i=>PR.find(p=>p.id===i),im=(i,a='',x='')=>`<img src="img/${i}.webp" alt="${E(a)}" ${x} loading="lazy">`;
+let S={c:[],f:{},q:''};try{S=Object.assign(S,JSON.parse(localStorage.getItem('mo-demo')||'{}'))}catch(e){}
+S.c=S.c.filter(x=>by(x.id));
+const save=()=>{try{localStorage.setItem('mo-demo',JSON.stringify(S))}catch(e){}$('cn').textContent=S.c.length};
+const card=p=>`<article class="p"><a class="z" href="#${p.h}" tabindex="-1" aria-hidden="true">${im(p.id)}</a><h3><a href="#${p.h}">${p.n}</a></h3><span>${p.d}</span><span>${p.p}</span><i class="sp"></i><a class="b o" href="#${p.h}" aria-label="Cotizar ${E(p.n)}">Cotizar</a></article>`;
+const cta=(t,b,h)=>`<section class="s cta"><div><h2>${t}</h2><a class="b o" href="#${h}">${b}</a></div></section>`;
+const fld=(id,l,ph,k='')=>`<label for="${id}">${l}${k==='a'?`<textarea class="in" id="${id}" placeholder="${ph}"></textarea>`:`<input class="in" id="${id}" type="${k||'text'}" placeholder="${ph}">`}</label>`;
+const st=(t,p)=>`<div class="st"><h3>${t}</h3><p class="mu">${p}</p></div>`;
+const nt=(i,t,p)=>`<article class="card"><span class="z">${im(i,'','style="aspect-ratio:1.3"')}</span><h3>${t}</h3><p class="mu">${p}</p></article>`;
+const SK=`<svg viewBox="0 0 720 190" role="img" aria-label="Pincho de madera con vegetales y carne"><path class="pal" d="M4 95l46-6h660v12H50z" fill="#E5BE86"/>${['<circle cx="0" cy="95" r="44" fill="#D93A22"/><path d="M-18 70q12-12 26-8" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>','<rect x="-38" y="50" width="76" height="90" rx="18" fill="#4E9A3B"/><path d="M-14 62q-8 32 0 66M14 62q8 32 0 66" stroke="#2F6F25" stroke-width="5" fill="none"/>','<rect x="-46" y="46" width="92" height="98" rx="22" fill="#8A4A2B"/><path d="M-26 62l18 66M0 58l18 74" stroke="#4A2010" stroke-width="8"/>','<path d="M-34 50q56 45 0 90q-14-45 0-90z" fill="#A34D8C"/><path d="M-6 46q56 49 0 98q-14-49 0-98z" fill="#C987B8"/>','<rect x="-38" y="50" width="76" height="90" rx="16" fill="#F2B632"/><path d="M-38 80l76 30M-38 110l76-30" stroke="#C98A14" stroke-width="5"/>','<circle cx="0" cy="95" r="44" fill="#D93A22"/><path d="M-18 70q12-12 26-8" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55"/>'].map((g,i)=>`<g transform="translate(${130+i*97} 0)"><g data-f style="--d:${(.45+i*.16).toFixed(2)}s">${g}</g></g>`).join('')}</svg>`;
+const V={
+inicio:()=>`<section class="hero"><img src="img/planta2.webp" alt="Trabajadora clasificando palos de madera en la planta"><div><h1>Pinchos, paletas y palillos, directo de fábrica</h1><p class="lead">Producimos en Sangolquí para distribuidores, heladerías, restaurantes y centros de salud de todo el Ecuador.</p><p class="act"><a class="b" href="#catalogo">Ver catálogo</a><a class="b o" href="#cotizacion">Cotizar por WhatsApp</a></p></div></section>
+<section class="s"><h2 style="margin-bottom:36px">¿Para qué negocio compras?</h2><div class="g g3">${[['bambu','Distribuidores y abastos','Fundas listas para percha y presentaciones para reventa.','Ver productos para distribuir','parrillera'],['paleta','Heladerías y restaurantes','Paletas, pinchos, palos de coctel y removedores.','Ver productos para cocina','heladeria'],['bajalengua','Salud y laboratorio','Bajalenguas, aplicadores e hisopos de madera.','Ver productos de salud','hisopos']].map(x=>`<article class="card"><span class="z">${im(x[0])}</span><h3>${x[1]}</h3><p class="mu">${x[2]}</p><a href="#linea-${x[4]}">${x[3]}</a></article>`).join('')}</div></section>
+<section class="s ni"><div class="hd"><h2>Encuentra la medida que necesitas</h2><a class="b o" href="#catalogo">Ver catálogo</a></div><div class="pr f">${['pincho','coctel','colores','removedor'].map(i=>card(by(i))).join('')}</div></section>
+<section class="s"><div class="nums"><p><b data-n="26">26</b><span>productos</span></p><p><b data-n="6">6</b><span>líneas</span></p><p><b data-n="30">+30</b><span>años de oficio</span></p></div></section><div class="cin" aria-hidden="true"><p id="cin">${[1,2,3].map(()=>['Pino','Eucalipto','Bambú','Pinchos','Paletas','Palillos','Hisopos'].map(t=>t+'<i></i>').join('')).join('').replace(/([A-ZÁÉÍÓÚa-záéíóú]+)<i>/g,'<span>$1</span><i>')}</p></div>
+<section class="s"><div class="fab">${im('planta1','Trabajador cortando madera en la planta','style="object-position:22% 50%"')}${im('calidad','Medición del grosor con un calibrador','style="object-position:62% 50%"')}<div><h2>De la madera al empaque, en Sangolquí</h2><p class="mu">Somos una empresa familiar con más de 30 años de experiencia. Trabajamos pino, eucalipto y bambú, y controlamos la medida de cada producto.</p></div></div></section>
+<section class="s ca"><div class="br" id="br"><div><h2>Del palo al plato</h2><p class="lead">Un pincho recto y sin astillas sostiene todo lo que tu cocina le ponga.</p><p class="act"><a class="b" href="#producto-pincho">Ver el pincho</a><button class="b o" type="button" data-sk>Armar otra vez</button></p></div>${SK}</div></section>
+<section class="s"><h2 style="margin-bottom:36px">Pide en tres pasos</h2><div class="g g3">${st('1. Elige el producto','Filtra por línea, material o medida.')+st('2. Indica la cantidad','Agrega todo lo que necesitas a tu cotización.')+st('3. Envíala por WhatsApp','El mensaje sale escrito con productos, medidas y ciudad.')}</div></section>${cta('¿Compras al por mayor? Cuéntanos qué necesitas.','Cotizar por WhatsApp','cotizacion')}`,
+nosotros:()=>`<section class="hero"><img src="img/planta1.webp" alt="Trabajador cortando madera en la planta"><div><h1>Una familia que trabaja la madera hace más de 30 años</h1><p class="lead">Fabricamos en el Parque Industrial El Carmen, en Sangolquí.</p></div></section>
+<section class="s"><div class="g g2"><div><h2>Misión</h2><p class="lead" style="margin-top:14px">Ofrecer productos de buena madera e insumos médicos pensados para cuidar a nuestros clientes, con eficiencia, seguridad y confianza en cada entrega.</p></div><div><h2>Visión</h2><p class="lead" style="margin-top:14px">Ser referentes en la producción, comercialización y distribución de productos de madera e insumos médicos en el país, con proyección internacional.</p></div></div></section>
+<section class="s" style="padding-top:0"><div class="hist"><div><h2 style="margin-bottom:28px">De Palillera de los Andes a Madeortega</h2>${im('n_david','Santos David Ortega, fundador','style="aspect-ratio:1.4"')}</div><dl><dt>1997</dt><dd>David Ortega empieza de nuevo: compra madera de pino, opera las máquinas y vende. La fábrica se llama Palillera de los Andes.</dd><dt>Maderitas</dt><dd>La empresa crece con este nombre, que muchos clientes todavía recuerdan.</dd><dt>2010</dt><dd>Se constituye Maderas Andinas Madeortega Cía. Ltda. y se instala en Sangolquí.</dd></dl></div></section>
+<section class="s ni"><h2 style="margin-bottom:36px">Así cuidamos cada producto</h2><div class="g g3">${nt('planta2','Selección','Revisamos la madera antes de convertirla en producto.')+nt('calidad','Medida','Controlamos el grosor con instrumentos de precisión.')+nt('paletas_planta','Acabado','Bordes pulidos y superficies sin astillas.')}</div></section>
+<section class="s"><h2 style="margin-bottom:36px">Lo que somos</h2><div class="g g3">${[['Calidad','Cumplimos estándares nacionales y nos guiamos por normas internacionales.'],['Sustentabilidad','Usamos los recursos sin comprometer a las futuras generaciones.'],['Pasión','Sentimos nuestro trabajo como algo propio.'],['Hermandad','Nos unen el afecto y la solidaridad entre empresa y trabajadores.'],['Compromiso','Generamos empleo y creemos en el Ecuador.'],['Fraternidad','Damos confianza a proveedores, distribuidores y clientes.']].map(x=>`<div><h3 style="color:var(--nar);margin-bottom:6px">${x[0]}</h3><p class="mu">${x[1]}</p></div>`).join('')}</div></section>${cta('Conoce lo que sale de nuestra fábrica','Ver catálogo','catalogo')}`,
+politicas:()=>`<section class="s cab"><h1>Políticas</h1><p class="lead">Nuestro compromiso con la calidad y con cada entrega.</p></section>
+<section class="s"><div class="hist"><h2>Política de calidad</h2><div class="lead"><p>Fabricamos, comercializamos, distribuimos y transportamos insumos médicos y productos de consumo masivo e higiene. Nos comprometemos a cumplir lo que cada cliente requiere y espera.</p><p style="margin-top:20px">Para lograrlo, capacitamos a nuestro personal, controlamos y mejoramos nuestros procesos, y cumplimos los requisitos legales, reglamentarios y normativos aplicables.</p></div></div></section>
+<section class="s ca"><h2 style="margin-bottom:36px">Quejas, reclamos y devoluciones</h2><div class="g g2">${[['3 meses','Quejas y reclamos'],['15 días','Devoluciones']].map(x=>`<div class="st"><p class="big">${x[0]}</p><h3>${x[1]}</h3><p>Desde la entrega y su confirmación.</p></div>`).join('')}</div></section>
+<section class="s"><div class="two"><div class="li"><h2>Cómo presentar tu caso</h2>${[['1. Envía tu solicitud por escrito','Cuéntanos qué pasó con el formulario de esta página.'],['2. Revisamos el caso','Identificamos la causa y definimos una solución.'],['3. Cerramos contigo','El proceso termina cuando tu caso queda cerrado.']].map(x=>`<div><h3>${x[0]}</h3><p class="mu">${x[1]}</p></div>`).join('')}</div><form class="fm" data-demo>${fld('pn','Nombre o negocio','Escribe tu nombre')}<label for="pt">Tipo de solicitud<select class="in" id="pt"><option>Queja</option><option>Reclamo</option><option>Devolución</option></select></label>${fld('pf','Fecha de entrega','','date')+fld('pq','¿Qué ocurrió?','Producto, cantidad y detalle','a')}<button class="b">Enviar solicitud</button><p class="ok" aria-live="polite"></p></form></div></section>`,
+noticias:()=>`<section class="s cab"><h1>Noticias</h1><p class="lead">Ideas, recetas e historias de quienes usan nuestros productos.</p></section>
+<section class="s"><div class="g g2" style="align-items:center;margin-bottom:56px">${im('n_brocheta','Brochetas planas de bambú','style="aspect-ratio:1.35"')}<div class="card"><h2>Brocheta plana Festín: comodidad y sostenibilidad</h2><p class="mu">Hecha de bambú, con un mango rectangular que da mejor agarre y evita que los alimentos giren en la parrilla.</p></div></div><div class="g g3" style="row-gap:48px">${[['frozenec','Helados Frozenec de Sangolquí','Un emprendimiento familiar que usa nuestras paletas.'],['parrilla','Barbacoa y parrillada: ¿en qué se diferencian?','Conoce cada estilo y elige tu próximo asado.'],['pinzas','Pinzas de madera','Usos, beneficios y cuidados de un básico del hogar.'],['seguridad','Seguridad y salud en el trabajo','Cómo cuidamos a nuestro equipo en la planta.'],['escolares','Materiales para las tareas escolares','Lo que no puede faltar en la mochila.'],['choco','Chocobananas dulces','Una receta fácil para compartir.'],['frutas','Brochetas de frutas','Una forma divertida y saludable de comer fruta.'],['chocolate','Recetas con chocolate para San Valentín','Ideas sencillas para sorprender.'],['david','Madeortega o el amor a una empresa','La historia de don David y su fábrica.']].map(x=>nt('n_'+x[0],x[1],x[2])).join('')}</div></section>`,
+contacto:()=>`<section class="s"><div class="two"><div class="li"><h1>Hablemos de tu pedido</h1><p class="lead">Para una respuesta más rápida, cuéntanos el producto, la medida y la cantidad.</p>${[['WhatsApp','098 523 7991'],['Teléfono','(02) 209-3840 / 209-3919'],['Correo','pedidosgrupoindustrialortega@madeortega.com'],['Fábrica','Vía a Amaguaña km 2,5, Parque Industrial El Carmen, Sangolquí'],['Horario','Lunes a viernes, de 8:00 a 18:00']].map(x=>`<p class="dato"><strong>${x[0]}</strong><span>${x[1]}</span></p>`).join('')}</div><form class="fm" data-demo><h3>Escríbenos</h3>${fld('kn','Nombre o negocio','Escribe tu nombre')+fld('kt','Teléfono','Escribe tu número','tel')+fld('kc','Ciudad','Escribe tu ciudad')+fld('kq','¿Qué necesitas?','Producto, medida y cantidad','a')}<button class="b">Enviar mensaje</button><p class="ok" aria-live="polite"></p></form></div></section>`,
+catalogo:()=>{const n=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),w=n(S.q).split(/\s+/).filter(Boolean),r=PR.filter(p=>{const t=n([p.n,p.d,p.p,LI[p.l][0],p.t.join(' ')].join(' '));return w.every(x=>t.includes(x)||t.includes(x.replace(/s$/,'')))});
+return `<section class="s" style="padding-bottom:0"><h1 style="font-size:clamp(27px,2.9vw,35px);margin-bottom:26px">Catálogo de productos</h1><div class="chips"><a class="ch" href="#catalogo" aria-current="page">Todos</a>${Object.entries(LI).map(([k,v])=>`<a class="ch" href="#linea-${k}">${v[1]}</a>`).join('')}</div></section><section class="s" style="padding-top:32px"><p class="mu" style="margin-bottom:24px" aria-live="polite">${r.length} producto${r.length===1?'':'s'}${S.q?` para “${E(S.q)}” <button class="lk" data-clear style="margin-left:10px">Quitar búsqueda</button>`:''}</p>${r.length?`<div class="pr">${r.map(card).join('')}</div>`:`<p class="lead">No encontramos ese producto. Prueba con el material (pino, bambú) o con la medida (30 cm).</p>`}</section>`},
+linea:k=>{const l=LI[k],r=PR.filter(p=>p.l===k);return `<section class="s cab"><h1>${l[0]}</h1><p class="lead">${l[2]}</p></section><section class="s"><div class="chips" style="margin-bottom:28px">${Object.entries(LI).map(([a,v])=>`<a class="ch" href="#linea-${a}" ${a===k?'aria-current="page"':''}>${v[1]}</a>`).join('')}</div><p class="mu" style="margin-bottom:24px">${r.length} producto${r.length===1?'':'s'}</p><div class="pr">${r.map(card).join('')}</div></section>`},
+producto:p=>{const ch=(k,l,a,d)=>a.length?`<div><b>${l}</b><div class="chips" data-k="${k}">${a.map((x,i)=>`<button type="button" class="ch" aria-pressed="${i===d}">${x}</button>`).join('')}</div></div>`:'';const pin=p.id==='pincho',rel=(pin?['bambu','coctel','paleta','removedor']:PR.filter(x=>x.l===p.l&&x!==p).concat(PR.filter(x=>x.l!==p.l)).slice(0,4).map(x=>x.id)).map(by);
+return `<section class="s" style="padding-top:28px"><p class="mu" style="margin-bottom:24px"><a href="#catalogo">Catálogo</a> / <a href="#linea-${p.l}">${LI[p.l][0]}</a> / ${p.n}</p><div class="fic">${im(p.id,p.n)}<div><h1 style="font-size:clamp(27px,2.9vw,35px)">${p.n}</h1><p class="mu">${pin?'Palo de eucalipto libre de astillas, con punta en un extremo. Desechable y apto para uso alimenticio.':p.d+'. '+p.p+'.'}</p>${ch('t','Largo',p.t,pin?5:0)+(pin?ch('g','Grosor',['4 mm','5 mm'],1):'')+ch('o','Presentación',p.o,0)}<div><b>Cantidad</b><div class="qty"><button type="button" data-q="-1" aria-label="Quitar">−</button><input id="qn" type="number" min="1" max="99999" value="100" inputmode="numeric" aria-label="Cantidad"><button type="button" data-q="1" aria-label="Agregar">+</button></div></div><p class="act"><button class="b" data-add="${p.id}">Agregar a mi cotización</button><button class="b w" data-add="${p.id}" data-go>Cotizar por WhatsApp</button></p><p class="ok" id="ad" aria-live="polite" style="background:var(--ni)"></p><p class="mu">¿Necesitas otra medida? También fabricamos según tu especificación.</p></div></div></section>
+${pin?`<section class="s ni"><h2 style="margin-bottom:32px">¿Qué medida necesito?</h2><table><thead><tr><th>Largo</th><th>Uso sugerido</th><th>Grosor</th><th>Presentación</th></tr></thead><tbody>${[['17, 20 y 22 cm','Bocaditos y porciones pequeñas','5 mm','Funda de 100'],['25 cm','Pincho individual','4 y 5 mm','Fundas de 25 y 100'],['28 cm','Pincho individual con más ingredientes','5 mm','Funda de 100'],['30 y 34 cm','Parrillada y venta en local','4 y 5 mm','Fundas de 25, 50 y 100'],['40 y 44 cm','Porciones grandes y eventos','5 mm','Funda de 100']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td data-l="Grosor">${r[2]}</td><td data-l="Presentación">${r[3]}</td></tr>`).join('')}</tbody></table></section>`:''}
+<section class="s"><h2 style="margin-bottom:18px">Preguntas frecuentes</h2><div>${[...(pin?[['¿Sirven para uso alimenticio?','Sí. Son de madera de eucalipto, libres de astillas y de un solo uso.']]:[]),['¿Fabrican otras medidas?','Sí. Las dimensiones pueden variar según lo que necesites. Escríbenos con el largo, el grosor y la cantidad.'],['¿Cómo compro al por mayor?','Agrega los productos a tu cotización y envíala por WhatsApp. El equipo de ventas confirma precio y entrega.'],['¿Qué hago si hay un problema con mi pedido?','Puedes presentar un reclamo por garantía hasta 3 meses después de la entrega, o pedir una devolución por garantía hasta 15 días después.']].map((x,i)=>`<details ${i?'':'open'}><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('')}</div></section>
+<section class="s ni"><h2 style="margin-bottom:32px">También te puede servir</h2><div class="pr f">${rel.map(card).join('')}</div></section>`},
+cotizacion:()=>S.c.length?`<section class="s"><div class="two"><div class="li"><h1 style="font-size:clamp(27px,2.9vw,35px)">Tu cotización está lista</h1>${S.c.map((x,i)=>{const p=by(x.id);return `<div class="it">${im(p.id)}<div><h3>${p.n}</h3><span class="mu">${E(x.v||p.d)}</span><div class="qty"><button type="button" data-c="${i},-1" aria-label="Quitar uno">−</button><input id="cq${i}" type="number" min="1" max="99999" value="${x.n}" data-ci="${i}" aria-label="Cantidad de ${E(p.n)}"><button type="button" data-c="${i},1" aria-label="Agregar uno">+</button></div><button class="lk" data-del="${i}">Quitar</button></div></div>`}).join('')}${fld('cn1','Nombre o negocio','Heladería de ejemplo')+fld('cc1','Ciudad de entrega','Quito')}<a href="#catalogo" style="color:var(--nar);font-weight:600">Agregar más productos</a></div><div class="fm"><h3>Así llegará tu mensaje</h3><div class="msg" id="mg"></div><button class="b w" id="env">Enviar por WhatsApp</button><p class="mu">En esta demostración el botón no envía nada. Los precios y la entrega los confirma el equipo de ventas.</p></div></div></section>`:`<section class="s" style="min-height:52vh"><h1 style="margin-bottom:16px">Tu cotización está vacía</h1><p class="lead" style="margin-bottom:28px">Elige un producto, indica la cantidad y arma aquí tu pedido.</p><p><a class="b" href="#catalogo">Ver catálogo</a></p></section>`,
+enviada:()=>`<section class="s" style="min-height:52vh"><svg id="ck" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true" style="display:block;margin:0 0 24px"><circle cx="36" cy="36" r="36" fill="#0F7A43"/><path d="M22 37l10 10 19-21" fill="none" stroke="#fff" stroke-width="5"/></svg><h1 style="margin-bottom:16px">Así terminaría tu cotización</h1><p class="lead" style="max-width:640px;margin:0 0 28px">En el sitio real se abriría WhatsApp con tu mensaje y el equipo de ventas respondería con precios y entrega. Esto es una demostración: no se envió nada.</p><p class="act"><a class="b" href="#catalogo">Seguir viendo productos</a><a class="b o" href="#inicio">Volver al inicio</a></p></section>`};
+const NV=[['inicio','Inicio'],['nosotros','Quiénes somos'],['politicas','Políticas'],['','Productos'],['noticias','Noticias'],['contacto','Contacto']];
+$('nav').innerHTML=NV.map(([h,t])=>h?`<a href="#${h}">${t}</a>`:`<div class="dd" id="dd"><button type="button" aria-expanded="false" id="db">Productos</button><ul><li><a href="#catalogo">Todos los productos</a></li>${Object.entries(LI).map(([k,v])=>`<li><a href="#linea-${k}">${v[0]}</a></li>`).join('')}</ul></div>`).join('');[...$('nav').children].forEach((x,i)=>x.style.setProperty('--i',i));[...$('nav').querySelectorAll('li')].forEach((x,i)=>x.style.setProperty('--i',i));
+$('ft').innerHTML=`<div><a class="fl" href="#inicio" aria-label="Ir al inicio"><img src="img/logo.svg" alt="Madeortega"></a><div><b>Menú</b>${NV.filter(x=>x[0]).map(x=>`<a href="#${x[0]}">${x[1]}</a>`).join('')}</div><div><b>Productos</b>${Object.entries(LI).map(([k,v])=>`<a href="#linea-${k}">${v[1]}</a>`).join('')}</div><div class="w"><b>Visítanos</b><span>Vía a Amaguaña km 2,5</span><span>Parque Industrial El Carmen</span><span>Sangolquí, Ecuador</span></div><div class="w"><b>Escríbenos</b><span>WhatsApp 098 523 7991</span><span>(02) 209-3840 / 209-3919</span><span>Lunes a viernes, 8:00 a 18:00</span></div></div><p>Propuesta de diseño preparada por un consultor independiente. Fotos, marcas y datos de la empresa tomados de su sitio web.</p>`;
+const msg=()=>{const g=$('mg');if(g)g.textContent=`Hola, Madeortega. Quiero cotizar:\n\n${S.c.map(x=>`• ${by(x.id).n}${x.v?', '+x.v:''}: ${x.n}`).join('\n')}\n\nNegocio: ${S.f.cn1||'—'}\nCiudad: ${S.f.cc1||'—'}`};
+const fill=()=>{for(const e of $('m').querySelectorAll('input.in,textarea.in,select.in'))if(S.f[e.id]!=null)e.value=S.f[e.id];msg()};
+const menu=o=>{$('hd').classList.toggle('on',o);$('bur').setAttribute('aria-expanded',o);$('bur').setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};
+const R=document.documentElement,RM=matchMedia('(prefers-reduced-motion:reduce)');let on=!RM.matches;try{if(localStorage.getItem('mo-anim')==='0')on=false}catch(e){}
+const io='IntersectionObserver'in self?new IntersectionObserver(L=>{for(const x of L)if(x.isIntersecting){const t=x.target;io.unobserve(t);if(t.dataset.n)cnt(t);else if(t.id==='br')t.classList.add('go');else{t.classList.add('vi');t.addEventListener('animationend',e=>{if(e.target===t&&!e.pseudoElement)t.classList.remove('rv','vi','lf','cl')})}}},{threshold:.12}):null;
+const cnt=t=>{const n=+t.dataset.n,p=t.textContent.startsWith('+')?'+':'',t0=performance.now(),f=k=>{const x=Math.min(1,(k-t0)/1300);t.textContent=p+Math.round(n*(1-(1-x)**3));x<1&&t.isConnected&&requestAnimationFrame(f)};requestAnimationFrame(f)};
+const deco=()=>{const m=$('m'),A=on&&!!io;R.classList.toggle('an',A);$('mt').hidden=RM.matches;$('mt').textContent=A?'Pausar animaciones':'Activar animaciones';if(!A)return;
+ const h=m.querySelector('.hero h1');if(h){const t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=t.split(' ').map((w,i)=>`<span class="w" aria-hidden="true"><span style="--d:${(.08+i*.06).toFixed(2)}s">${E(w)}</span></span>`).join(' ');
+  h.closest('.hero').querySelector('img').insertAdjacentHTML('afterend',`<div class="du" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="left:${45+(i*37)%55}%;top:${50+(i*23)%48}%;--t:${5+i%5}s;--d:${-(i*1.3).toFixed(1)}s"></i>`).join('')}</div>`)}
+ const add=(q,c='')=>{const seen=new Map();for(const x of m.querySelectorAll(q)){const k=x.parentElement,i=seen.get(k)||0;seen.set(k,i+1);x.style.setProperty('--d',(i%4)*.09+'s');x.classList.add('rv');c&&x.classList.add(c);io.observe(x)}};
+ add('.s:not(.cta) h2,.cab h1,.cab .lead,.st,.p,.card,.nums p,.g>div:not(.st):not(.card),.dato,details,tbody tr,.fm,.cta .b');add('.fab>img,.fic>img,.hist img,.g2>img','cl');add('.hist dt,.hist dd,.cta h2,.li>div:not(.it)','lf');
+ for(const x of m.querySelectorAll('[data-n],#br'))io.observe(x)};
+let tk=0;const scr=()=>{tk=0;const y=scrollY,H=R.scrollHeight-innerHeight;$('pg').style.transform=`scaleX(${H>0?Math.min(1,y/H):0})`;const c=$('cin');if(c&&on){const b=c.parentElement.getBoundingClientRect();c.style.transform=`translateX(${(b.top-innerHeight)*.55}px)`}};
+addEventListener('scroll',()=>{tk=tk||requestAnimationFrame(scr)},{passive:true});addEventListener('resize',()=>{tk=tk||requestAnimationFrame(scr)});
+$('mt').onclick=()=>{on=!on;try{localStorage.setItem('mo-anim',on?'1':'0')}catch(e){}for(const x of $('m').querySelectorAll('.rv'))x.classList.remove('rv','vi','lf','cl');for(const x of $('m').querySelectorAll('.du'))x.remove();const g=$('br');g&&g.classList.add('go');const c=$('cin');if(c&&!on)c.style.transform='';for(const x of $('m').querySelectorAll('[data-n]'))x.textContent=(x.dataset.n==='30'?'+':'')+x.dataset.n;R.classList.toggle('an',on);$('mt').textContent=on?'Pausar animaciones':'Activar animaciones'};
+const fly=b=>{const i=$('m').querySelector('.fic>img'),n=$('cn');n.classList.remove('pop');void n.offsetWidth;if(!on||!i||!i.animate){n.classList.add('pop');return}const a=i.getBoundingClientRect(),z=n.getBoundingClientRect(),c=i.cloneNode();c.className='';c.alt='';const w=Math.min(180,a.width),o=b.getBoundingClientRect(),x=a.bottom>120?a.left+a.width/2-w/2:o.left,y=a.bottom>120?Math.max(90,a.top+a.height/2-w/2):o.top;
+ c.style.cssText=`position:fixed;left:${x}px;top:${y}px;width:${w}px;height:${w}px;z-index:30;border-radius:8px;pointer-events:none`;document.body.append(c);const dx=z.left+z.width/2-x-w/2,dy=z.top+z.height/2-y-w/2;
+ c.animate([{transform:'none',opacity:1},{transform:`translate(${dx*.55}px,${dy*.8-40}px) scale(.55) rotate(-14deg)`,opacity:1,offset:.6},{transform:`translate(${dx}px,${dy}px) scale(.08) rotate(-45deg)`,opacity:.6}],{duration:750,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>{c.remove();n.classList.add('pop')}};
+let last=null,tm=0;
+const go=()=>{const h=location.hash.slice(1)||'inicio';clearTimeout(tm);if(!on||last===null||last===h||!$('wp').animate){render();return}
+ const w=$('wp'),i=w.firstElementChild,W=i.offsetWidth,v=innerHeight;w.style.visibility='visible';i.getAnimations().forEach(a=>a.cancel());
+ i.animate([{transform:`translateX(${-W-v}px) skewX(-45deg)`},{transform:`translateX(${(innerWidth-W)/2}px) skewX(-45deg)`,offset:.5},{transform:`translateX(${innerWidth+v}px) skewX(-45deg)`}],{duration:900,easing:'linear'}).onfinish=()=>{w.style.visibility='hidden'};tm=setTimeout(render,430)};
+const render=()=>{const h=location.hash.slice(1)||'inicio';let k=h,html;
+ const p=PR.find(x=>x.h===h),l=h.startsWith('linea-')&&LI[h.slice(6)];
+ if(p)html=V.producto(p);else if(l)html=V.linea(h.slice(6));else{if(!V[h]||/^(linea|producto)$/.test(h))k='inicio';if(k!=='catalogo'&&S.q){S.q='';$('q').value='';save()}html=V[k]()}
+ $('m').innerHTML=html;fill();deco();menu(false);$('dd').classList.remove('on');$('db').setAttribute('aria-expanded','false');
+ for(const a of $('nav').querySelectorAll(':scope>a'))a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ p||l||k==='catalogo'?$('db').setAttribute('aria-current','page'):$('db').removeAttribute('aria-current');
+ if(last!==null&&last!==h){scrollTo(0,0);$('m').focus({preventScroll:true})}last=h;scr()};
+const clamp=n=>Math.max(1,Math.min(99999,Math.round(+n)||1));
+addEventListener('hashchange',go);
+$('bur').onclick=()=>menu(!$('hd').classList.contains('on'));
+$('db').onclick=()=>{const o=$('dd').classList.toggle('on');$('db').setAttribute('aria-expanded',o)};
+addEventListener('keydown',e=>{if(e.key==='Escape'){menu(false);$('dd').classList.remove('on')}});
+document.addEventListener('click',e=>{if(!$('dd').contains(e.target))$('dd').classList.remove('on')});
+$('nav').addEventListener('click',e=>{if(e.target.closest('a')){menu(false);$('dd').classList.remove('on');document.activeElement.blur()}});
+$('sf').onsubmit=e=>{e.preventDefault();S.q=$('q').value.trim();save();location.hash==='#catalogo'?go():location.hash='catalogo'};
+$('m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('sk'in d){const g=$('br');g.classList.remove('go');void g.offsetWidth;g.classList.add('go');return}
+ if(b.parentElement.dataset.k){for(const x of b.parentElement.children)x.setAttribute('aria-pressed',x===b);return}
+ if(d.q){$('qn').value=clamp(+$('qn').value+ +d.q);return}
+ if('clear'in d){S.q='';$('q').value='';save();go();return}
+ if(d.add){const v=[...$('m').querySelectorAll('[data-k] [aria-pressed=true]')].map(x=>x.textContent).join(', '),n=clamp($('qn').value),o=S.c.find(x=>x.id===d.add&&x.v===v);o?o.n=clamp(o.n+n):S.c.push({id:d.add,v,n});save();if('go'in d)location.hash='cotizacion';else{fly(b);$('ad').innerHTML='Agregado a tu cotización. <a href="#cotizacion">Ver cotización</a>'}return}
+ if(d.c){const[i,k]=d.c.split(',');S.c[i].n=clamp(S.c[i].n+ +k);$('cq'+i).value=S.c[i].n;save();msg();return}
+ if(d.del){S.c.splice(+d.del,1);save();go();return}
+ if(b.id==='env'){S.c=[];save();location.hash='enviada'}});
+$('m').addEventListener('input',e=>{const t=e.target;if(t.dataset.ci){S.c[t.dataset.ci].n=clamp(t.value);save();msg()}else if(t.classList.contains('in')){S.f[t.id]=t.value;save();msg()}});
+$('m').addEventListener('submit',e=>{e.preventDefault();const f=e.target;for(const x of f.querySelectorAll('.in'))delete S.f[x.id];save();f.reset();f.querySelector('.ok').textContent='Demostración: el formulario funciona, pero no se envió ningún dato.'});
+const start=d=>{if(d&&d.c)S=d;save();$('q').value=S.q;go()};
+const hot=self.claude&&self.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>S);
+hot&&hot.ready?hot.ready(start):start();
+}
+</script>
+</body>
+</html>
